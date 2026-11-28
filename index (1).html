@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Flip Clock</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='40'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+/* Oswald, SIL Open Font License 1.1. Digit subset embedded for offline use. */
+@font-face{font-family:ClockDigits;src:url(data:font/ttf;base64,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AAEECQAJABgBhAADAAEECQALADIBnAADAAEECQAMADIBnAADAAEECQANASIBzgADAAEECQAOADYC8AADAAEECQAZAAwAqgADAAEECQEAAAwDJgADAAEECQEEAAwDMgBDAG8AcAB5AHIAaQBnAGgAdAAgADIAMAAxADYAIABUAGgAZQAgAE8AcwB3AGEAbABkACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZwBvAG8AZwBsAGUAZgBvAG4AdABzAC8ATwBzAHcAYQBsAGQARgBvAG4AdAApAE8AcwB3AGEAbABkAFIAZQBnAHUAbABhAHIANAAuADEAMAAzADsAbgBlAHcAdAA7AE8AcwB3AGEAbABkAC0AUgBlAGcAdQBsAGEAcgBPAHMAdwBhAGwAZAAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADQALgAxADAAMwA7AGcAZgB0AG8AbwBsAHMAWwAwAC4AOQAuADMAMwAuAGQAZQB2ADgAKwBnADAAMgA5AGUAMQA5AGYAXQBPAHMAdwBhAGwAZAAtAFIAZQBnAHUAbABhAHIAVgBlAHIAbgBvAG4AIABBAGQAYQBtAHMAaAB0AHQAcAA6AC8ALwB3AHcAdwAuAHMAYQBuAHMAbwB4AHkAZwBlAG4ALgBjAG8AbQBUAGgAaQBzACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAGkAcwAgAGwAaQBjAGUAbgBzAGUAZAAgAHUAbgBkAGUAcgAgAHQAaABlACAAUwBJAEwAIABPAHAAZQBuACAARgBvAG4AdAAgAEwAaQBjAGUAbgBzAGUALAAgAFYAZQByAHMAaQBvAG4AIAAxAC4AMQAuACAAVABoAGkAcwAgAGwAaQBjAGUAbgBzAGUAIABpAHMAIABhAHYAYQBpAGwAYQBiAGwAZQAgAHcAaQB0AGgAIABhACAARgBBAFEAIABhAHQAOgAgAGgAdAB0AHAAcwA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBvAHIAZwAvAE8ARgBMAGgAdAB0AHAAcwA6AC8ALwBzAGMAcgBpAHAAdABzAC4AcwBpAGwALgBvAHIAZwAvAE8ARgBMAFcAZQBpAGcAaAB0AE0AZQBkAGkAdQBtAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAB//8ADwABAAAACgAkADIAAkRGTFQADmxhdG4ADgAEAAAAAP//AAEAAAABa2VybgAIAAAAAQAAAAEABAACAAgAAQAIAAEAHAAEAAAACQAsADIAOAA+AEgATgBgAGYAbAACAAIAAQADAAAABQAKAAMAAQAI//oAAQAI//gAAQAF//QAAgAC//QACP/yAAEACP/0AAQAAv/6AAP/+gAI//YACv/3AAEABf/kAAEACP/zAAEACP/wAAEAAAAKACYAKAACREZMVAAObGF0bgAYAAQAAAAA//8AAAAAAAAAAAAAAAAAAQABAAgAAQAAABQAAQAAABwAAndnaHQBAAAAAAIAAQAAAAABBAH0AAAAAA==) format('truetype');font-weight:500;font-style:normal;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#000000;color:#f1f1ef;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;display:grid;place-items:center}
+#viewport{position:relative;width:100%;height:100%;min-height:1px;display:grid;place-items:center}
+#clock{position:absolute;left:50%;top:50%;width:384px;height:164px;transform-origin:center center}
+.row{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:100%}.unit{width:184px;height:164px;flex-shrink:0}
+.card{width:184px;height:164px;position:relative;border-radius:20px;background:#101010;box-shadow:inset 0 1px 0 #ffffff18,0 2px 4px #0004;perspective:900px;font-family:ClockDigits,Arial,sans-serif;font-variant-numeric:tabular-nums;font-weight:500;font-size:124px;letter-spacing:0}
+.half{position:absolute;width:100%;height:50%;left:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.half span{position:absolute;left:0;width:100%;height:164px;line-height:153px;text-align:center}
+.top{top:0;border-radius:20px 20px 0 0;background:#101010;color:#bebebe}.bottom{bottom:0;border-radius:0 0 20px 20px;background:#101010;color:#bebebe}.bottom span{top:-82px}
+.card:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#00000018;z-index:5;pointer-events:none}
+.period{position:absolute;left:14px;bottom:12px;font:600 13px Arial,sans-serif;color:#bdbdbd;letter-spacing:.2px;z-index:7}
+.leaf-top{z-index:3;transform-origin:center bottom}.leaf-bottom{z-index:4;transform-origin:center top;transform:rotateX(90deg)}
+.flipping .leaf-top{animation:fold .29s cubic-bezier(.55,.04,.9,.5) forwards}.flipping .leaf-bottom{animation:unfold .32s .29s cubic-bezier(.15,.5,.35,1) forwards}
+@keyframes fold{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.35)}}@keyframes unfold{from{transform:rotateX(90deg);filter:brightness(.45)}to{transform:rotateX(0);filter:brightness(1)}}
+#clock.vertical{width:184px;height:344px}
+#clock.vertical .row{flex-direction:column;gap:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.flipping .leaf-top,.flipping .leaf-bottom{animation:none}.flipping .leaf-top{display:none}.flipping .leaf-bottom{transform:none}}
+</style>
+<!-- Embedded digit font license:
+Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body>
+<main id="viewport" aria-label="Годинник">
+ <div id="clock">
+  <div class="row" aria-hidden="true" id="digits"></div>
+ </div>
+ <time class="sr-only" id="accessible-time" role="timer" aria-live="off"></time>
+</main>
+<noscript>Для роботи годинника увімкни JavaScript.</noscript>
+<script>
+'use strict';
+// URL options: ?layout=auto|horizontal|vertical&theme=light&tz=Europe%2FKyiv&format=12
+const params=new URLSearchParams(location.search);
+const twelveHour=params.get('format')==='12';
+const theme=params.get('theme');
+const backgrounds={dark:'#000000',notion:'#191919',light:'#ffffff',transparent:'transparent'};
+document.body.style.background=backgrounds[theme]||backgrounds.dark;
+if(theme==='light')document.querySelector('meta[name="color-scheme"]').content='light';
+let timezone=params.get('tz')||undefined;
+try{new Intl.DateTimeFormat('en',{timeZone:timezone}).format()}catch{timezone=undefined}
+const clock=document.getElementById('clock');
+const layout=params.get('layout')||'auto';
+const timeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:timezone,hour:'2-digit',minute:'2-digit',hourCycle:twelveHour?'h12':'h23'});
+const units=[];
+function half(position,value,extra=''){
+ const el=document.createElement('div');el.className='half '+position+' '+extra;
+ const span=document.createElement('span');span.textContent=value;el.append(span);return el;
+}
+for(let i=0;i<2;i++){
+ const unit=document.createElement('div');unit.className='unit';
+ const card=document.createElement('div');card.className='card';
+ const top=half('top','00'),bottom=half('bottom','00');card.append(top,bottom);
+ if(i===0&&twelveHour){const period=document.createElement('span');period.className='period';card.append(period)}
+ unit.append(card);
+ document.getElementById('digits').append(unit);units.push({card,top,bottom,value:null,timer:null});
+}
+function setUnit(unit,value,animate){
+ if(unit.value===value)return;
+ clearTimeout(unit.timer);unit.card.querySelectorAll('.leaf-top,.leaf-bottom').forEach(n=>n.remove());unit.card.classList.remove('flipping');
+ const previous=unit.value;unit.value=value;
+ unit.top.firstChild.textContent=value;
+ if(!animate||previous===null||matchMedia('(prefers-reduced-motion: reduce)').matches){unit.bottom.firstChild.textContent=value;return}
+ unit.bottom.firstChild.textContent=previous;
+ const oldTop=half('top',previous,'leaf-top');const newBottom=half('bottom',value,'leaf-bottom');unit.card.append(oldTop,newBottom);
+ void unit.card.offsetWidth;unit.card.classList.add('flipping');
+ unit.timer=setTimeout(()=>{unit.bottom.firstChild.textContent=value;oldTop.remove();newBottom.remove();unit.card.classList.remove('flipping')},650);
+}
+let lastTick=0;
+function render(animate=true){
+ const now=new Date();const parts=Object.fromEntries(timeFormat.formatToParts(now).map(p=>[p.type,p.value]));
+ const values=[twelveHour?String(Number(parts.hour)):parts.hour.padStart(2,'0'),parts.minute];
+ const period=document.querySelector('.period');if(period)period.textContent=parts.dayPeriod.toUpperCase();
+ const continuous=animate&&now.getTime()-lastTick<2000;
+ units.forEach((unit,i)=>setUnit(unit,values[i],continuous));lastTick=now.getTime();
+ const accessible=document.getElementById('accessible-time');accessible.dateTime=now.toISOString();accessible.textContent=values.join(':')+(twelveHour?' '+parts.dayPeriod:'');
+}
+function resize(){
+ const vertical=layout==='vertical'||(layout!=='horizontal'&&innerHeight>innerWidth);
+ clock.classList.toggle('vertical',vertical);
+ const width=vertical?184:384;const height=vertical?344:164;
+ const scale=Math.max(.001,Math.min(Math.max(1,innerWidth-24)/width,Math.max(1,innerHeight-24)/height));
+ clock.style.transform='translate(-50%,-50%) scale('+scale+')';
+}
+
+let timer;
+function tick(){clearTimeout(timer);if(document.hidden)return;render();timer=setTimeout(tick,1000-Date.now()%1000+15)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else{render(false);tick()}});
+window.addEventListener('pageshow',()=>{resize();render(false);tick()});
+window.addEventListener('resize',resize);resize();render(false);tick();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a619affd2a1de3e4',t:'MTc5NTg3MjIwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a619affd2a1de3e4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
